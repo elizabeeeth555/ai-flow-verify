@@ -7,7 +7,7 @@
 対象スコープ：テンプレート検証用の小さな計算モジュール（`src/pricing.py`）
 
 - 関数 `price_with_tax(price, rate=10)` は、税抜価格 `price`（円）と税率 `rate`（%）から税込価格（円）を整数で返す。
-- 税込価格は `price * (100 + rate) / 100` の小数点以下を切り捨てた値とする（例：`price_with_tax(100)` は 110、`price_with_tax(99)` は 108）。
+- 税込価格は `price * (100 + rate) / 100` の小数点以下を切り捨てた値とする（例：`price_with_tax(100)` は 110、`price_with_tax(99)` は 108、`price_with_tax(200)` は 220）。
 - `rate` を省略したときの税率は10%とする。
 - `price` と `rate` は0以上の整数に限る。負数、整数以外（小数・文字列・真偽値）は `ValueError` とする。
 
