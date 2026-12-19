@@ -10,8 +10,9 @@
 
 ## B. 秘密情報の登録（オーナー）
 - [ ] Settings → Environments → 新規 `ai-flow-agent`。Deployment branches を **Selected branches: main のみ**にする（mainで動く段だけがSecretを読める）
-- [ ] ★ `ai-flow-agent` に Secret `CLAUDE_CODE_OAUTH_TOKEN`（`claude setup-token` で発行）を登録
-- [ ] ★ `ai-flow-agent` に Secret `OPENAI_API_KEY`（サブレビュー用。使わないなら登録せず、`flow.yml` の `subreview` の扱いを決める）
+- 方針：ClaudeトークンとOpenAIキーは、どちらも**1本を全repoで共有する**。原本はオーナーのパスワードマネージャーに保管し、新repo作成時に貼り直す（GitHub Secretからは取り出せない）。repoごとに発行し直さない。
+- [ ] ★ `ai-flow-agent` に Secret `CLAUDE_CODE_OAUTH_TOKEN`（共有の1本。原本はパスワードマネージャー。初回発行は `claude setup-token`）を貼り直して登録
+- [ ] ★ `ai-flow-agent` に Secret `OPENAI_API_KEY`（共有の1本。原本はパスワードマネージャー。サブレビュー用。使わないなら登録せず、`flow.yml` の `subreview` の扱いを決める）
 - [ ] トークンの失効予定日を `.ai-flow/config/flow.yml` の `token_expires_on`（`YYYY-MM-DD`）に記録する（残り `token_min_days_left` 日を切ると新しい段が始まらない）
 
 ## C. プロジェクト値の設定（初期設定PR）
