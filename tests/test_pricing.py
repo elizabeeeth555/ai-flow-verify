@@ -22,6 +22,12 @@ class PriceWithTaxTest(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     price_with_tax(*args)
 
+    def test_invalid_rate_type_raises(self):
+        for rate in [True, False, "10", "abc", None]:
+            with self.subTest(rate=rate):
+                with self.assertRaises(ValueError):
+                    price_with_tax(100, rate)
+
 
 if __name__ == "__main__":
     unittest.main()
