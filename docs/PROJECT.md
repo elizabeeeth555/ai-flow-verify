@@ -4,13 +4,13 @@
 
 ## 基本情報
 
-- プロジェクト名：**未設定**
-- 目的と対象ユーザー：**未設定**
-- 最初に確認するMVP／PoC：**未設定**（具体的な動作はSPEC）
-- 対象GitHub（owner/repo）：**未設定**
-- 対応環境・技術・ローカル開発環境：**未設定**
+- プロジェクト名：**ai-flow-verify**
+- 目的と対象ユーザー：ai-flowテンプレートの動作検証（使い捨てrepo）。対象はテンプレートの保守者
+- 最初に確認するMVP／PoC：税込価格計算モジュール（具体的な動作はSPEC V-001）
+- 対象GitHub（owner/repo）：elizabeeeth555/ai-flow-verify
+- 対応環境・技術・ローカル開発環境：Python 3（標準ライブラリのunittestのみ。外部依存なし）
 - 費用上限・外部サービス：**未設定**
-- 一括検証コマンド（`check`相当）：**未設定**（[CODING_STANDARDS 7.4](CODING_STANDARDS.md)）。`.github/workflows/ci.yml` の check 行と `.ai-flow/config/flow.yml` の `test.command` と**同じ内容**にする
+- 一括検証コマンド（`check`相当）：`python3 tools/run_tests.py`（unittestを実行し、テスト0件・全件skip・失敗はexit 1。[CODING_STANDARDS 7.4](CODING_STANDARDS.md)）。`.github/workflows/ci.yml` の check 行と `.ai-flow/config/flow.yml` の `test.command` と**同じ内容**にする
 - 公開／自動デプロイの影響・承認済み例外：**未設定**
 - 実行環境の注意（CLI・ネットワーク等の環境依存事項）：**未設定**
 - 導入状態：**未設定**（main反映済み／未マージ／SHA／未確認を区別）

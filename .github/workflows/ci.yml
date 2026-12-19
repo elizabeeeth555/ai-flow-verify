@@ -24,7 +24,7 @@ jobs:
         with: {persist-credentials: false}
       # PROJECT VALUE: replace only the next line with the repository check command
       # (same command as docs/PROJECT.md and .ai-flow/config/flow.yml test.command). Unset = CI fails.
-      - run: echo "the check command is not set (docs/SETUP_CHECKLIST.md)" >&2; exit 1
+      - run: python3 tools/run_tests.py
   finish:
     needs: [start, test]
     if: always()
