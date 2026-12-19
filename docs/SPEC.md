@@ -14,3 +14,16 @@
 <!-- impl-status:start -->
 状態：実装済み
 <!-- impl-status:end -->
+
+## V-002 割引価格計算
+
+対象スコープ：テンプレート検証用の小さな計算モジュール（`src/pricing.py`）
+
+- 関数 `price_with_discount(price, discount_rate)` は、価格 `price`（円）と割引率 `discount_rate`（%）から割引後価格（円）を整数で返す。
+- 割引後価格は `price * (100 - discount_rate) / 100` の小数点以下を切り捨てた値とする（例：`price_with_discount(1000, 10)` は 900、`price_with_discount(999, 10)` は 899）。
+- `discount_rate` は0以上100以下の整数に限る。範囲外、整数以外（小数・文字列・真偽値）は `ValueError` とする。
+- `price` は0以上の整数に限る。負数、整数以外は `ValueError` とする。
+
+<!-- impl-status:start -->
+状態：未実装
+<!-- impl-status:end -->
