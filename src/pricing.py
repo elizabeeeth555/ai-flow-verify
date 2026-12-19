@@ -16,3 +16,12 @@ def price_with_tax(price: int, rate: int = DEFAULT_TAX_RATE) -> int:
     _check_int("price", price)
     _check_int("rate", rate)
     return price * (100 + rate) // 100
+
+
+def price_with_discount(price: int, discount_rate: int) -> int:
+    """価格（円）と割引率（%）から割引後価格（円）を返す（SPEC V-002）。端数は切り捨て。"""
+    _check_int("price", price)
+    _check_int("discount_rate", discount_rate)
+    if discount_rate > 100:
+        raise ValueError(f"discount_rate must be <= 100: {discount_rate!r}")
+    return price * (100 - discount_rate) // 100

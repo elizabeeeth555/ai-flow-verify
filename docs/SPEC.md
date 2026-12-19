@@ -25,5 +25,5 @@
 - `price` は0以上の整数に限る。負数、整数以外は `ValueError` とする。
 
 <!-- impl-status:start -->
-状態：未実装
+状態：実装済み
 <!-- impl-status:end -->
